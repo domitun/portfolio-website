@@ -1,0 +1,59 @@
+.milestone{
+    display: flex;
+    gap: 1.5rem;
+}
+
+.trajectory-container {
+	display: flex;
+	border: 1px solid var(--secondary);
+	padding: 1rem 1rem 0 1rem;
+    border-radius: 1rem;
+    background-color: var(--card-bg);
+}
+
+.trajectory-timeline{
+    position: relative;
+    left: 37.5px;
+}
+
+.trajectory-milestones{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex: 1;
+}
+.milestone-content{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+.milestone-relevant{
+    /* container to space institution and duration*/
+    display: flex;
+    justify-content: space-between;
+}
+
+.milestone-institution{
+    color: var(--text-h)
+}
+
+.milestone-position{
+    font-style: italic;
+}
+
+.milestone-logo-container {
+	background-color: var(--secondary);
+	width: 75px;
+	height: 75px;
+	display: flex;
+	justify-content: center;
+	z-index: 1; /* Added depth to push back the vertical timeline*/
+    border-radius: 1rem;
+    margin-bottom: 1rem; /* In case there are milestones with no tasks, it gives the logo container some separation from the trajectory-container logo to breathe */
+}
+
+.milestone-logo {
+	object-fit: contain;
+	width: 100%;
+	padding: 5px;
+}

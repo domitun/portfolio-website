@@ -1,0 +1,44 @@
+.project-section{
+    display: flex;
+    gap: 1.5rem;
+}
+
+.project-page-metadata{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.project-page-cover{
+    width: 100%;
+}
+
+.project-page-image{
+    width: 100%;
+    margin: 8px 0;
+}
+
+.project-page-tags{
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.project-page-tag{
+    border: 1px solid grey;
+	border-radius: 10px;
+	padding: 0 10px;
+	font-size: 12px;
+    color: var(--text-h);
+}
+
+.project-page-resources{
+    display: flex;
+    gap: 1rem;
+}
+
+.projects-page-projects-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 24px;
+}

@@ -1,0 +1,22 @@
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-menu{
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+/* .navbar-menu a{
+    text-decoration: none;
+    color: var(--text);
+} */
+
+/* .navbar-menu a:hover{
+    color: var(--accent);
+    text-decoration: underline;
+} */

@@ -1,0 +1,12 @@
+.footer {
+	display: flex;
+	justify-content: space-between;
+}
+.footer-contacts {
+	gap: 10px;
+	display: flex;
+}
+
+.footer-contact-icon{
+    max-width: 24px;
+}

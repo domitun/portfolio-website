@@ -1,0 +1,99 @@
+export const metadata = {
+    id: "master-thesis",
+    imgurl: `/src/assets/samples-visualization-thumbnail.png`,
+    title: "Visualization of environmental data" , 
+    demo: "https://www.youtube.com/watch?v=hj_QWD7NTXc",
+    summary: "My Master's Thesis. A web platform for exploring, analyzing and visualizing AMR samples",
+    technologies: ["Angular", "D3.js", "Docker", "MongoDB", "TypeScript", "Node.js", "Express.js", "Python", "Figma", "Leaflet", "API"]
+};
+
+## Product
+A web platform that integrates, consults and visualizes environmental data from aquatic ecosystems of antibiotics and antifungals. Part of my master's thesis.
+
+- Visualize temporal and spatial distribution of +300000 filterable samples.
+- Interaction with data: download, consult, hide samples…
+- Explore samples with multi filter search by: substance, ecosystem, period and country.
+- Invitation-only system in which registered users add and manage their own samples.
+
+## Problem
+I was given the task to build a **tool to support professionals in the AMR field** as part of my master’s Thesis. There are official programmes that provide environmental data about this topic. However, the data compiled by these programmes tends to be scattered across multiple sources in heterogeneous formats with limited tools available for joint consultation and analysis, hindering the work of researchers and organisations responsible for surveillance.
+
+### Institutional and legal context
+In Spain, institutional level strategies are headered by PRAN the official national response to Antimicrobial Resistance. PRAN members work with three sources:
+- Prescription and consumption data from pharmaceutical sector.
+- Microbial resistance gathered by microbiologists.
+- Concentration levels in water from international networks that compile data from numerous organisations.
+
+Early research also shown that there was a growing interest in wastewater treatment as Spain was applying the European Directive during the realization of this project.
+
+## Users
+There are three type of profiles that are thought to use this tool:
+- **Primary audience**: AMR professionals who work with data daily. Primarily members of PRAN, the Spanish National Antimicrobial Resistance Strategy for fighting the growth and propagation of antimicrobial resistance bacteria. They need to identify patterns and tendencies to support their reasoning. Their biggest frustration is managing data from different sources without tools to consult or analyse.
+- **Secondary audience**: wastewater engineers. They need to visualize data for technical reports and they worry about complex filters that do not match their preferences.
+- **Tertiary audience**: general audience who might be curious about AMR and they want to learn about it and its current impact. They are intimidated by the lack of graphic media in this complex topic.
+
+Each user was documented with user personas, a fictitious image of a person whose perceptions and worries are considered for building and designing the app. User personas were based on the expert’s interview, exploratory data analysis and competitor analysis.
+
+## Process
+Two methodologies led the engineering and development process: Unified Agile Process and User Centred Design.
+
+### Unified Agile Process
+
+Unified Agile Process is an adapted approach of Unified Process that keeps the phases and iterations but reduces the workload of artifacts and disciplines to be more suitable to smaller teams and small-scale projects.
+
+### User Centred Design
+In a User Centred Design project, design decisions are guided by the users in all phases of development to satisfy all users’ needs according to their context. In this project UCD fulfils two roles: 
+- Deciding on the user interface (UI).
+- Defining the visualizations and graphs.
+
+UCD usual tasks for a web development project are adapted to the characteristics of this project. Including the fundamentals of Alberto Cairo which were applied within tasks for every graph: content, audience, aim, limitations and result.
+
+## Findings and decisions
+Most of the findings in this project were discovered during the interview with an expert, through exploratory data and competitor analysis and by gathering feedback from the users tested on usability tests.
+
+### Dispersed data
+Exploratory data analysis showed that samples were disperse in time and space. Most of them were concentrated in specific regions and periods of time. 
+
+Decision -> Communicate limitations through design.
+{<img className="project-page-image" src="\src\assets\distribution-samples-amoxicilin.png"></img>}
+
+### Prioritising samples
+During the interview with the expert, a faster identification of dangerous samples was suggested. There are three types of samples but only the ones that surpass the concentration levels threshold demand the biggest attention. 
+
+Decision -> Use size and colour to highlight samples with higher concentrations. Samples under certain limits (below LOD and LOQ) are secondary (lower size).
+{<img className="project-page-image" src="\src\assets\explanation-samples-amr.png"></img>}
+Samples over the PNEC-MIC threshold are the main threat (bigger size, concentrical cyan triangle) and samples over LOQ are concerning (monochromatic red scale according to concentration level). 
+{<img className="project-page-image" src="\src\assets\samples-pnec-mic.png"></img>}
+
+## How is it built?
+The web platform was built using the MEAN stack:
+- **MongoDB** was the preferred database. Data fetched from Norman API changed and updated weekly. This dynamic context would mean plenty of migrations for an SQL-database solution. Furthermore, MongoDB works directly with JSON format which is the format returned by the Norman API.
+- **TypeScript** was used over JavaScript for maintainability and error reduction reasons. Backend was built with Node.js and Express.js. Express.js provides a balance between simplicity, maturity and middleware (regarding other alternatives) which reduces the time spent developing communication (with MongoDB), authentication and validation. Node.js is the required environment in which Express.js runs. Both keep the technological uniformity, maintaining TypeScript as the main language for the entire stack.
+- **Angular** was chosen as the main frontend framework for three reasons. Firstly, it represented an opportunity for my career as it was one of the leading frontend frameworks in Spain. Secondly, it is a appropriate framework in institutional and scientific contexts where stability, modularity and scalability are highly valued. Lastly, it provided a more suitable solution comparing to React and Vue.js. As an integrated and organized framework, it provides not only better maintainability but also consistency due to native modules like forms validation and security. 
+
+### Architecture
+A Docker-based architecture consisting mainly of three services: 
+- **Backend container**: it is the conection between the database and Nginx. It hears the petitions from Nginx and communicates with MongoDB to obtain or update data.
+- **Nginx container**: the only entry accessible from outside. It serves the static files from Angular and redirects the petitions using the internal Docker network that shares with the backend.
+- **Database container**: it contains the MongoDB collections and Mongoose, the middleware that ensures backend models follows the structure established in the database.
+
+Additionally, the samples are synchronized periodically through a Python script outside the Dockerize structure. This script fetches data from NORMAN Network API, process it and inserts it into MongoDB. That is why the database port is exposed locally (127.0.0.1:27017) only accessible withing the operative system.
+{<img className="project-page-image" src="\src\assets\architecture-master-thesis.png"></img>}
+
+## Tests and results
+Usability tests were conducted to seven users across three iterations of UCD approach. Evaluations conducted with potential users from the environment domain validated the practical utility of the tool and collected improvement proposals, with participants expressing interest in its potential integration into professional workflows related to environmental monitoring and antimicrobial resistance surveillance.
+
+## Reflexion and limitations
+
+### What worked?
+- Exploratory Data Analysis helped to build the foundations of every subsequent design phase.
+- Documenting decisions with evidence made it easier to justify the choices made to the expert and the tutors.
+- Communicating data restrictions, turned out to be as important as showing the data
+
+### What I would improve?
+- Testing was small (7 people). With more time I would track error rates and time spent on each task.
+- Tertiary audience was the least tested profile. I would assign more tasks related to comprehension to adjust the platform to this users accordingly.
+
+
+### What I would do next?
+- Overlapping samples in dense areas are still partly hidden. A better solution like clustering remains for future work.

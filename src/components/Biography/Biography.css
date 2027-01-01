@@ -1,0 +1,61 @@
+.biography {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.bio-image {
+	max-height: 400px;
+	border-radius: 10px;
+	object-fit: cover;
+	width: 100%;
+	max-width: 236px;
+}
+
+.bio-text{
+    width: 75%;
+}
+
+.bio-contacts{
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.bio-social-icon{
+    display: flex;
+    gap: 5px;
+    color: var(--icon-default);
+    text-decoration: none;
+    align-items: center;
+}
+
+.bio-social-icon:hover {
+    color: var(--accent)
+}
+
+.bio-resume-btn{
+    display: flex;
+    align-items: center;
+	border: none;
+	padding: 5px;
+	border-radius: 4px;
+	background-color: var(--icon-default);
+	color: var(--bg);
+    font: inherit;
+}
+
+.bio-resume-btn:hover{
+    background-color: var(--accent);
+    cursor: pointer;
+}
+
+.bio-contacts {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .biography{
+        flex-direction: column;
+    }    
+}

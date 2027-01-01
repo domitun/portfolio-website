@@ -1,0 +1,1 @@
+export const allProjectsMetadata = import.meta.glob('../content/*.mdx', { import: 'metadata', eager: true })

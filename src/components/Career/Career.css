@@ -1,0 +1,13 @@
+.career-tabs {
+	display: flex;
+	justify-content: space-evenly;
+	margin-bottom: 10px;
+}
+
+.career-btn{
+    width: 100%;
+	color: var(--text);
+	background: none;
+	border: none;
+	cursor: pointer;
+}
